@@ -2,10 +2,10 @@
 
 Status: **Implementation complete; public release pending**
 
-This repository will host the reference implementation accompanying:
+This repository host the reference implementation accompanying:
 [Masked CROSS: Masking CROSS Digital Signature Scheme at Arbitrary Order].
 
-The masked CROSS signer (gadgets GO --G8, described in the paper) has been implemented and benchmarked; the results reported in the paper reflect this implementation. The source code will be published here following the review process.
+The masked CROSS signature algorithm (gadgets GO-- G8, as described in the paper) has been implemented and benchmarked. The results reported in the paper are reflected in this implementation. 
 
 ## Contents
 - Masked signing implementation for RSDP(G) variant, generic in the number of shares d.

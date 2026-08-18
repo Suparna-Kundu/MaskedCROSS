@@ -1,0 +1,361 @@
+===== baseline build + fixtures =====
+[*] building sdp-1-small (RSDP CAT1 SIG_SIZE)
+[*] building sdpg-1-fast (RSDPG CAT1 SPEED NO_TREES)
+[*] generating ground-truth fixtures (8 vectors each)
+OK: 8 vectors, all round-trip verified
+OK: 8 vectors, all round-trip verified
+[*] done
+===== KAT verification (SHA-512) =====
+[*] build vendored KAT generator (both variants)
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/kat/PQCgenKAT_sign.c: In function ‘main’:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/kat/PQCgenKAT_sign.c:114:13: warning: ignoring return value of ‘fscanf’, declared with attribute warn_unused_result [-Wunused-result]
+  114 |             fscanf(fp_req, "%d", &count);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/kat/PQCgenKAT_sign.c:129:13: warning: ignoring return value of ‘fscanf’, declared with attribute warn_unused_result [-Wunused-result]
+  129 |             fscanf(fp_req, "%llu", &mlen);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/kat/PQCgenKAT_sign.c: In function ‘main’:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/kat/PQCgenKAT_sign.c:114:13: warning: ignoring return value of ‘fscanf’, declared with attribute warn_unused_result [-Wunused-result]
+  114 |             fscanf(fp_req, "%d", &count);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/kat/PQCgenKAT_sign.c:129:13: warning: ignoring return value of ‘fscanf’, declared with attribute warn_unused_result [-Wunused-result]
+  129 |             fscanf(fp_req, "%llu", &mlen);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[*] SHA-512 of regenerated .rsp vs shipped checksum
+  PQCsignKAT_77_12432.rsp: MATCH
+  PQCsignKAT_54_11980.rsp: MATCH
+[*] count-0 keypair vs baseline/fixtures vec0
+  [small] count0 pk == fixture: YES
+  [small] count0 sk == fixture: YES
+  [fast] count0 pk == fixture: YES
+  [fast] count0 sk == fixture: YES
+KAT VERIFICATION PASSED
+===== masked SHAKE (Keccak-f1600) =====
+=== building NSHARES=1 ===
+=== running  NSHARES=1 ===
+ALL PASS  NSHARES=1  (1000 random cases + boundary sweep, SHAKE128+256, public/shared/mixed absorb, squeeze_public+squeeze_shared, seed-independence)
+=== building NSHARES=2 ===
+=== running  NSHARES=2 ===
+ALL PASS  NSHARES=2  (1000 random cases + boundary sweep, SHAKE128+256, public/shared/mixed absorb, squeeze_public+squeeze_shared, seed-independence)
+=== building NSHARES=3 ===
+=== running  NSHARES=3 ===
+ALL PASS  NSHARES=3  (1000 random cases + boundary sweep, SHAKE128+256, public/shared/mixed absorb, squeeze_public+squeeze_shared, seed-independence)
+=== ALL NSHARES PASSED ===
+===== G0 key expansion =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G0 test : RSDP  CATEGORY_1  NSHARES=1  (300 seeds) ===
+PASS: all 300 seeds recombine to the reference e_bar (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G0 test : RSDP  CATEGORY_1  NSHARES=2  (300 seeds) ===
+PASS: all 300 seeds recombine to the reference e_bar (mask-randomness independent)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G0 test : RSDP  CATEGORY_1  NSHARES=3  (300 seeds) ===
+PASS: all 300 seeds recombine to the reference e_bar (mask-randomness independent)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G0 test : RSDPG  CATEGORY_1  NSHARES=1  (300 seeds) ===
+PASS: all 300 seeds recombine to the reference e_bar / e_G_bar (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G0 test : RSDPG  CATEGORY_1  NSHARES=2  (300 seeds) ===
+PASS: all 300 seeds recombine to the reference e_bar / e_G_bar (mask-randomness independent)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G0 test : RSDPG  CATEGORY_1  NSHARES=3  (300 seeds) ===
+PASS: all 300 seeds recombine to the reference e_bar / e_G_bar (mask-randomness independent)
+=== ALL G0 VARIANTS/SHARES PASSED ===
+===== G1.0 masked seed tree =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G1.0 MaskedSeedLeaves : RSDP / trees (GGM)  CAT1  NSHARES=1  (200 cases, T=520, leaf-bytes=8320) ===
+PASS: all 200 cases fold to the reference round_seeds (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G1.0 MaskedSeedLeaves : RSDP / trees (GGM)  CAT1  NSHARES=2  (200 cases, T=520, leaf-bytes=8320) ===
+PASS: all 200 cases fold to the reference round_seeds (mask-randomness independent, masks live)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G1.0 MaskedSeedLeaves : RSDP / trees (GGM)  CAT1  NSHARES=3  (200 cases, T=520, leaf-bytes=8320) ===
+PASS: all 200 cases fold to the reference round_seeds (mask-randomness independent, masks live)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G1.0 MaskedSeedLeaves : RSDPG / NO_TREES (flat)  CAT1  NSHARES=1  (200 cases, T=147, leaf-bytes=2352) ===
+PASS: all 200 cases fold to the reference round_seeds (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G1.0 MaskedSeedLeaves : RSDPG / NO_TREES (flat)  CAT1  NSHARES=2  (200 cases, T=147, leaf-bytes=2352) ===
+PASS: all 200 cases fold to the reference round_seeds (mask-randomness independent, masks live)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G1.0 MaskedSeedLeaves : RSDPG / NO_TREES (flat)  CAT1  NSHARES=3  (200 cases, T=147, leaf-bytes=2352) ===
+PASS: all 200 cases fold to the reference round_seeds (mask-randomness independent, masks live)
+=== ALL G1.0 VARIANTS/SHARES PASSED ===
+===== G1 ephemeral sampling =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G1 test : RSDP  CATEGORY_1  NSHARES=1  (200 rounds, T=520) ===
+PASS: all 200 rounds recombine to the reference e'_bar / u' (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G1 test : RSDP  CATEGORY_1  NSHARES=2  (200 rounds, T=520) ===
+PASS: all 200 rounds recombine to the reference e'_bar / u' (mask-randomness independent)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G1 test : RSDP  CATEGORY_1  NSHARES=3  (200 rounds, T=520) ===
+PASS: all 200 rounds recombine to the reference e'_bar / u' (mask-randomness independent)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G1 test : RSDPG  CATEGORY_1  NSHARES=1  (200 rounds, T=147) ===
+PASS: all 200 rounds recombine to the reference e'_bar / e'_G / u' (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G1 test : RSDPG  CATEGORY_1  NSHARES=2  (200 rounds, T=147) ===
+PASS: all 200 rounds recombine to the reference e'_bar / e'_G / u' (mask-randomness independent)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G1 test : RSDPG  CATEGORY_1  NSHARES=3  (200 rounds, T=147) ===
+PASS: all 200 rounds recombine to the reference e'_bar / e'_G / u' (mask-randomness independent)
+=== ALL G1 VARIANTS/SHARES PASSED ===
+===== G2 transitive subtract =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G2 test : RSDP  CATEGORY_1  NSHARES=1  (500 vectors, Z=7, N=127) ===
+PASS: all G2 length-N subtractions recombine to the reference (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G2 test : RSDP  CATEGORY_1  NSHARES=2  (500 vectors, Z=7, N=127) ===
+PASS: all G2 length-N subtractions recombine to the reference (mask-randomness independent)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G2 test : RSDP  CATEGORY_1  NSHARES=3  (500 vectors, Z=7, N=127) ===
+PASS: all G2 length-N subtractions recombine to the reference (mask-randomness independent)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G2 test : RSDPG  CATEGORY_1  NSHARES=1  (500 vectors, Z=127, N=55) ===
+PASS: all G2 length-N + length-M subtractions recombine to the reference (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G2 test : RSDPG  CATEGORY_1  NSHARES=2  (500 vectors, Z=127, N=55) ===
+PASS: all G2 length-N + length-M subtractions recombine to the reference (mask-randomness independent)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G2 test : RSDPG  CATEGORY_1  NSHARES=3  (500 vectors, Z=127, N=55) ===
+PASS: all G2 length-N + length-M subtractions recombine to the reference (mask-randomness independent)
+=== ALL G2 VARIANTS/SHARES PASSED ===
+===== G3 restriction lift =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G3 test : RSDP  CATEGORY_1  NSHARES=1  (N=127, Z=7, P=127, 500 cases) ===
+PASS: all 500 cases recombine to the reference lift v = g^{v_bar} (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G3 test : RSDP  CATEGORY_1  NSHARES=2  (N=127, Z=7, P=127, 500 cases) ===
+PASS: all 500 cases recombine to the reference lift v = g^{v_bar} (mask-randomness independent)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G3 test : RSDP  CATEGORY_1  NSHARES=3  (N=127, Z=7, P=127, 500 cases) ===
+PASS: all 500 cases recombine to the reference lift v = g^{v_bar} (mask-randomness independent)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G3 test : RSDPG  CATEGORY_1  NSHARES=1  (N=55, Z=127, P=509, 500 cases) ===
+PASS: all 500 cases recombine to the reference lift v = g^{v_bar} (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G3 test : RSDPG  CATEGORY_1  NSHARES=2  (N=55, Z=127, P=509, 500 cases) ===
+PASS: all 500 cases recombine to the reference lift v = g^{v_bar} (mask-randomness independent)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G3 test : RSDPG  CATEGORY_1  NSHARES=3  (N=55, Z=127, P=509, 500 cases) ===
+PASS: all 500 cases recombine to the reference lift v = g^{v_bar} (mask-randomness independent)
+=== ALL G3 VARIANTS/SHARES PASSED ===
+===== G4 ISW SecMult =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G4 test (SecMult, Alg 12) : RSDP  P=127  CATEGORY_1  NSHARES=1  (N=127) ===
+PASS: 5000 scalar + 300 pointwise(x127 coords) SecMult cases recombine to the reference product (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G4 test (SecMult, Alg 12) : RSDP  P=127  CATEGORY_1  NSHARES=2  (N=127) ===
+PASS: 5000 scalar + 300 pointwise(x127 coords) SecMult cases recombine to the reference product (mask-randomness independent)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G4 test (SecMult, Alg 12) : RSDP  P=127  CATEGORY_1  NSHARES=3  (N=127) ===
+PASS: 5000 scalar + 300 pointwise(x127 coords) SecMult cases recombine to the reference product (mask-randomness independent)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G4 test (SecMult, Alg 12) : RSDPG P=509  CATEGORY_1  NSHARES=1  (N=55) ===
+PASS: 5000 scalar + 300 pointwise(x55 coords) SecMult cases recombine to the reference product (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G4 test (SecMult, Alg 12) : RSDPG P=509  CATEGORY_1  NSHARES=2  (N=55) ===
+PASS: 5000 scalar + 300 pointwise(x55 coords) SecMult cases recombine to the reference product (mask-randomness independent)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G4 test (SecMult, Alg 12) : RSDPG P=509  CATEGORY_1  NSHARES=3  (N=55) ===
+PASS: 5000 scalar + 300 pointwise(x55 coords) SecMult cases recombine to the reference product (mask-randomness independent)
+=== ALL G4 VARIANTS/SHARES PASSED ===
+===== G5 syndrome =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G5 test : RSDP  CATEGORY_1  NSHARES=1  (N=127, K=76, N-K=51, P=127, 500 cases) ===
+PASS: all 500 cases recombine to the reference syndrome s' = u*H^T (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G5 test : RSDP  CATEGORY_1  NSHARES=2  (N=127, K=76, N-K=51, P=127, 500 cases) ===
+PASS: all 500 cases recombine to the reference syndrome s' = u*H^T (mask-randomness independent)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G5 test : RSDP  CATEGORY_1  NSHARES=3  (N=127, K=76, N-K=51, P=127, 500 cases) ===
+PASS: all 500 cases recombine to the reference syndrome s' = u*H^T (mask-randomness independent)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G5 test : RSDPG  CATEGORY_1  NSHARES=1  (N=55, K=36, N-K=19, P=509, 500 cases) ===
+PASS: all 500 cases recombine to the reference syndrome s' = u*H^T (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G5 test : RSDPG  CATEGORY_1  NSHARES=2  (N=55, K=36, N-K=19, P=509, 500 cases) ===
+PASS: all 500 cases recombine to the reference syndrome s' = u*H^T (mask-randomness independent)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G5 test : RSDPG  CATEGORY_1  NSHARES=3  (N=55, K=36, N-K=19, P=509, 500 cases) ===
+PASS: all 500 cases recombine to the reference syndrome s' = u*H^T (mask-randomness independent)
+=== ALL G5 VARIANTS/SHARES PASSED ===
+===== G7 first response =====
+=== build rsdp  NSHARES=1 ===
+=== run   rsdp  NSHARES=1 ===
+=== G7 test : RSDP  CATEGORY_1  NSHARES=1  (N=127, Z=7, P=127, 500 cases) ===
+PASS: all 500 cases recombine to reference y = fp_dz_norm(u' + chall1·g^{ē'}) (mask-randomness independent)
+=== build rsdp  NSHARES=2 ===
+=== run   rsdp  NSHARES=2 ===
+=== G7 test : RSDP  CATEGORY_1  NSHARES=2  (N=127, Z=7, P=127, 500 cases) ===
+PASS: all 500 cases recombine to reference y = fp_dz_norm(u' + chall1·g^{ē'}) (mask-randomness independent)
+=== build rsdp  NSHARES=3 ===
+=== run   rsdp  NSHARES=3 ===
+=== G7 test : RSDP  CATEGORY_1  NSHARES=3  (N=127, Z=7, P=127, 500 cases) ===
+PASS: all 500 cases recombine to reference y = fp_dz_norm(u' + chall1·g^{ē'}) (mask-randomness independent)
+=== build rsdpg  NSHARES=1 ===
+=== run   rsdpg  NSHARES=1 ===
+=== G7 test : RSDPG  CATEGORY_1  NSHARES=1  (N=55, Z=127, P=509, 500 cases) ===
+PASS: all 500 cases recombine to reference y = fp_dz_norm(u' + chall1·g^{ē'}) (mask-randomness independent)
+=== build rsdpg  NSHARES=2 ===
+=== run   rsdpg  NSHARES=2 ===
+=== G7 test : RSDPG  CATEGORY_1  NSHARES=2  (N=55, Z=127, P=509, 500 cases) ===
+PASS: all 500 cases recombine to reference y = fp_dz_norm(u' + chall1·g^{ē'}) (mask-randomness independent)
+=== build rsdpg  NSHARES=3 ===
+=== run   rsdpg  NSHARES=3 ===
+=== G7 test : RSDPG  CATEGORY_1  NSHARES=3  (N=55, Z=127, P=509, 500 cases) ===
+PASS: all 500 cases recombine to reference y = fp_dz_norm(u' + chall1·g^{ē'}) (mask-randomness independent)
+=== ALL G7 VARIANTS/SHARES PASSED ===
+===== END-TO-END masked Sign vs baseline =====
+=== build sdp_small  NSHARES=1 ===
+In file included from /home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/tests/test_sign_masked.c:27:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/include/fp_arith.h:133:6: warning: ‘fp_vec_by_fp_matrix’ defined but not used [-Wunused-function]
+  133 | void fp_vec_by_fp_matrix(FP_ELEM res[N-K],
+      |      ^~~~~~~~~~~~~~~~~~~
+=== run   sdp_small  NSHARES=1 ===
+=== masked sign+keygen : RSDP small  CATEGORY_1  NSHARES=1  (8 vectors, T=520) ===
+--- masked KeyGen pk check (32 trials) ---
+PASS: masked KeyGen pk byte-identical to reference for same Seedsk
+  [vec 0] byte-identical=YES  open rc=0(ok)
+  [vec 1] byte-identical=YES  open rc=0(ok)
+  [vec 2] byte-identical=YES  open rc=0(ok)
+  [vec 3] byte-identical=YES  open rc=0(ok)
+  [vec 4] byte-identical=YES  open rc=0(ok)
+  [vec 5] byte-identical=YES  open rc=0(ok)
+  [vec 6] byte-identical=YES  open rc=0(ok)
+  [vec 7] byte-identical=YES  open rc=0(ok)
+PASS: all masked KeyGen + Sign checks OK
+=== build sdp_small  NSHARES=2 ===
+In file included from /home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/tests/test_sign_masked.c:27:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/include/fp_arith.h:133:6: warning: ‘fp_vec_by_fp_matrix’ defined but not used [-Wunused-function]
+  133 | void fp_vec_by_fp_matrix(FP_ELEM res[N-K],
+      |      ^~~~~~~~~~~~~~~~~~~
+=== run   sdp_small  NSHARES=2 ===
+=== masked sign+keygen : RSDP small  CATEGORY_1  NSHARES=2  (8 vectors, T=520) ===
+--- masked KeyGen pk check (32 trials) ---
+PASS: masked KeyGen pk byte-identical to reference for same Seedsk
+  [vec 0] byte-identical=YES  open rc=0(ok)
+  [vec 1] byte-identical=YES  open rc=0(ok)
+  [vec 2] byte-identical=YES  open rc=0(ok)
+  [vec 3] byte-identical=YES  open rc=0(ok)
+  [vec 4] byte-identical=YES  open rc=0(ok)
+  [vec 5] byte-identical=YES  open rc=0(ok)
+  [vec 6] byte-identical=YES  open rc=0(ok)
+  [vec 7] byte-identical=YES  open rc=0(ok)
+PASS: all masked KeyGen + Sign checks OK
+=== build sdp_small  NSHARES=3 ===
+In file included from /home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/tests/test_sign_masked.c:27:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/include/fp_arith.h:133:6: warning: ‘fp_vec_by_fp_matrix’ defined but not used [-Wunused-function]
+  133 | void fp_vec_by_fp_matrix(FP_ELEM res[N-K],
+      |      ^~~~~~~~~~~~~~~~~~~
+=== run   sdp_small  NSHARES=3 ===
+=== masked sign+keygen : RSDP small  CATEGORY_1  NSHARES=3  (8 vectors, T=520) ===
+--- masked KeyGen pk check (32 trials) ---
+PASS: masked KeyGen pk byte-identical to reference for same Seedsk
+  [vec 0] byte-identical=YES  open rc=0(ok)
+  [vec 1] byte-identical=YES  open rc=0(ok)
+  [vec 2] byte-identical=YES  open rc=0(ok)
+  [vec 3] byte-identical=YES  open rc=0(ok)
+  [vec 4] byte-identical=YES  open rc=0(ok)
+  [vec 5] byte-identical=YES  open rc=0(ok)
+  [vec 6] byte-identical=YES  open rc=0(ok)
+  [vec 7] byte-identical=YES  open rc=0(ok)
+PASS: all masked KeyGen + Sign checks OK
+=== build sdpg_fast  NSHARES=1 ===
+In file included from /home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/tests/test_sign_masked.c:27:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/include/fp_arith.h:133:6: warning: ‘fp_vec_by_fp_matrix’ defined but not used [-Wunused-function]
+  133 | void fp_vec_by_fp_matrix(FP_ELEM res[N-K],
+      |      ^~~~~~~~~~~~~~~~~~~
+=== run   sdpg_fast  NSHARES=1 ===
+=== masked sign+keygen : RSDPG fast  CATEGORY_1  NSHARES=1  (8 vectors, T=147) ===
+--- masked KeyGen pk check (32 trials) ---
+PASS: masked KeyGen pk byte-identical to reference for same Seedsk
+  [vec 0] byte-identical=YES  open rc=0(ok)
+  [vec 1] byte-identical=YES  open rc=0(ok)
+  [vec 2] byte-identical=YES  open rc=0(ok)
+  [vec 3] byte-identical=YES  open rc=0(ok)
+  [vec 4] byte-identical=YES  open rc=0(ok)
+  [vec 5] byte-identical=YES  open rc=0(ok)
+  [vec 6] byte-identical=YES  open rc=0(ok)
+  [vec 7] byte-identical=YES  open rc=0(ok)
+PASS: all masked KeyGen + Sign checks OK
+=== build sdpg_fast  NSHARES=2 ===
+In file included from /home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/tests/test_sign_masked.c:27:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/include/fp_arith.h:133:6: warning: ‘fp_vec_by_fp_matrix’ defined but not used [-Wunused-function]
+  133 | void fp_vec_by_fp_matrix(FP_ELEM res[N-K],
+      |      ^~~~~~~~~~~~~~~~~~~
+=== run   sdpg_fast  NSHARES=2 ===
+=== masked sign+keygen : RSDPG fast  CATEGORY_1  NSHARES=2  (8 vectors, T=147) ===
+--- masked KeyGen pk check (32 trials) ---
+PASS: masked KeyGen pk byte-identical to reference for same Seedsk
+  [vec 0] byte-identical=YES  open rc=0(ok)
+  [vec 1] byte-identical=YES  open rc=0(ok)
+  [vec 2] byte-identical=YES  open rc=0(ok)
+  [vec 3] byte-identical=YES  open rc=0(ok)
+  [vec 4] byte-identical=YES  open rc=0(ok)
+  [vec 5] byte-identical=YES  open rc=0(ok)
+  [vec 6] byte-identical=YES  open rc=0(ok)
+  [vec 7] byte-identical=YES  open rc=0(ok)
+PASS: all masked KeyGen + Sign checks OK
+=== build sdpg_fast  NSHARES=3 ===
+In file included from /home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/tests/test_sign_masked.c:27:
+/home/keren/Downloads/CROSS-masking-v2-implementation/CROSS-masking-v2/impl/vendor/cross-v2.0/include/fp_arith.h:133:6: warning: ‘fp_vec_by_fp_matrix’ defined but not used [-Wunused-function]
+  133 | void fp_vec_by_fp_matrix(FP_ELEM res[N-K],
+      |      ^~~~~~~~~~~~~~~~~~~
+=== run   sdpg_fast  NSHARES=3 ===
+=== masked sign+keygen : RSDPG fast  CATEGORY_1  NSHARES=3  (8 vectors, T=147) ===
+--- masked KeyGen pk check (32 trials) ---
+PASS: masked KeyGen pk byte-identical to reference for same Seedsk
+  [vec 0] byte-identical=YES  open rc=0(ok)
+  [vec 1] byte-identical=YES  open rc=0(ok)
+  [vec 2] byte-identical=YES  open rc=0(ok)
+  [vec 3] byte-identical=YES  open rc=0(ok)
+  [vec 4] byte-identical=YES  open rc=0(ok)
+  [vec 5] byte-identical=YES  open rc=0(ok)
+  [vec 6] byte-identical=YES  open rc=0(ok)
+  [vec 7] byte-identical=YES  open rc=0(ok)
+PASS: all masked KeyGen + Sign checks OK
+=== ALL MASKED SIGN VARIANTS/SHARES: byte-identical to baseline + open rc=0 ===
